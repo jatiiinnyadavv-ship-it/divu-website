@@ -1,0 +1,277 @@
+<!-- TAILWIND + FONTS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tone.js Music -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #F7F5F0;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    .hero-bg {
+        background-color: #333;
+        color: #F7F5F0;
+        padding: 6rem 1rem;
+    }
+
+    .text-rose-gold { color: #B76E79; }
+
+    .section-title { border-bottom: 2px solid #B76E79; }
+
+    .card {
+        background-color: #FFF;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Heart Animation */
+    .heart {
+        position: fixed;
+        font-size: 30px;
+        animation: floatUp 3s linear forwards;
+        color: #ff3366;
+        z-index: 9999;
+        opacity: 0.8;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-200px); opacity: 0; }
+    }
+
+    /* Shiny Button */
+    .shine {
+        position: relative;
+        overflow: hidden;
+    }
+    .shine::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 120%;
+        height: 100%;
+        background: linear-gradient(120deg, rgba(255,255,255,0.6), transparent);
+        animation: shineMove 2s infinite;
+    }
+    @keyframes shineMove {
+        0% { left: -100%; }
+        100% { left: 150%; }
+    }
+
+    /* Typewriter */
+    #typewriter {
+        border-right: 3px solid #B76E79;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0;
+        animation: typing 4s steps(50) forwards, blink .8s infinite;
+    }
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+    @keyframes blink {
+        50% { border-color: transparent }
+    }
+
+    /* Modal Image */
+    #img-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    #img-modal img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 15px;
+        box-shadow: 0 0 20px #B76E79;
+    }
+
+    /* Gate Screen */
+    #gate-screen {
+        position: fixed;
+        inset: 0;
+        background-color: #333;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        text-align: center;
+        transition: opacity 1s ease-in-out;
+    }
+</style>
+
+<!-- IMAGE POPUP MODAL -->
+<div id="img-modal" onclick="this.style.display='none'">
+    <img id="modal-img">
+</div>
+
+<!-- GATE SCREEN -->
+<div id="gate-screen">
+    <h1 class="text-3xl sm:text-4xl text-rose-gold font-extrabold max-w-lg leading-snug">
+        Divuuu, kya tumhe yaad hai —  
+        <br>“The Date You Became Mine”? 💖
+    </h1>
+
+    <input id="date-input" class="p-3 text-xl rounded-lg w-64 text-center" placeholder="Tareekh daalo">
+
+    <p id="error-message" class="text-rose-gold font-bold hidden">Galat jawaab! Try again baby 😘</p>
+
+    <button id="submit-date-button"
+        class="shine py-3 px-8 text-xl bg-rose-gold text-white rounded-full">
+        Unlock Love 💗
+    </button>
+</div>
+
+<!-- MAIN CONTENT HIDDEN -->
+<div id="main-content" class="hidden">
+
+    <!-- HERO -->
+    <section class="hero-bg text-center">
+        <h1 class="text-5xl font-extrabold mb-6">
+            A Gift for My <span class="text-rose-gold">Divuuu</span>
+        </h1>
+
+        <p id="typewriter" class="text-2xl mt-4 font-light text-rose-gold"></p>
+
+        <div class="mt-10">
+            <button id="message-button"
+                class="shine bg-rose-gold text-white text-2xl py-3 px-10 rounded-full shadow-lg">
+                Read My Heart 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section id="love-letter" class="hidden py-16 px-4">
+        <div class="card p-10 rounded-xl max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl text-rose-gold font-bold section-title pb-3 mb-8">
+                The Simple Truth ❤️
+            </h2>
+
+            <p class="text-xl leading-relaxed">
+                My dearest Divuuu,<br><br>
+                Tum meri zindagi ka sabse khoobsurat hissa ho…  
+                Tumhari hansi, tumhari baatein, tumhara gussa — sab mere dil ko aur tumhari taraf kheechta hai.  
+                I love you more than words can ever explain.
+            </p>
+
+            <p class="mt-6 text-2xl text-rose-gold font-bold">
+                — Uska Bacha 💗
+            </p>
+        </div>
+    </section>
+
+    <!-- PHOTOS -->
+    <section class="py-16 px-4">
+        <h2 class="text-3xl font-bold section-title text-center pb-3 mb-10">My Love's Best Pics 📸</h2>
+
+        <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <img onclick="openImg(this.src)" class="rounded-xl cursor-pointer shadow-lg h-80 w-full object-cover"
+                src="uploaded:image_b6979d.jpg-bb636100-c54d-4ad4-9fb2-fd00ff4b8ae4"/>
+
+            <img onclick="openImg(this.src)" class="rounded-xl cursor-pointer shadow-lg h-80 w-full object-cover"
+                src="uploaded:image_b697bd.jpg-21b5cb9e-66bc-41fd-a6b7-1c4d3f576022"/>
+
+            <img onclick="openImg(this.src)" class="rounded-xl cursor-pointer shadow-lg h-80 w-full object-cover"
+                src="uploaded:image_b697dd.jpg-84216e1e-f769-4435-8430-a404a310fddf"/>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="hero-bg text-center py-6">
+        <p class="text-sm opacity-70">Made with Endless Love ❤️</p>
+    </footer>
+</div>
+
+<script>
+/* ---------- Auto Typewriter Text ---------- */
+const twText = "Every moment with you is magic…";
+let i = 0;
+function typeWriter() {
+    if (i < twText.length) {
+        document.getElementById("typewriter").innerHTML += twText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 60);
+    }
+}
+
+/* ---------- Auto Music ---------- */
+const synth = new Tone.Synth().toDestination();
+function playMelody() {
+    if (Tone.Transport.state !== 'started') {
+        Tone.Transport.start();
+        const melody = ["C4", "E4", "G4", "A4", "G4"];
+        let index = 0;
+        Tone.Loop(time => {
+            synth.triggerAttackRelease(melody[index % melody.length], "8n", time);
+            index++;
+        }, "4n").start(0);
+    }
+}
+
+/* ---------- Hearts Animation ---------- */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+}
+
+/* ---------- Image Modal ---------- */
+function openImg(src) {
+    document.getElementById("modal-img").src = src;
+    document.getElementById("img-modal").style.display = "flex";
+}
+
+/* ---------- Gate Screen ---------- */
+document.getElementById("submit-date-button").onclick = () => {
+    const input = document.getElementById("date-input").value.trim().toLowerCase();
+    const correct = ["14 july", "july 14", "14/07", "14-07"];
+
+    if (correct.some(x => input.includes(x))) {
+        document.getElementById("error-message").classList.add("hidden");
+
+        // Nice fade out
+        document.getElementById("gate-screen").style.opacity = "0";
+        setTimeout(() => {
+            document.getElementById("gate-screen").style.display = "none";
+            document.getElementById("main-content").classList.remove("hidden");
+
+            // Start typewriter + hearts + music
+            typeWriter();
+            playMelody();
+            setInterval(createHeart, 600);
+
+            // Confetti Blast
+            confetti({ particleCount: 200, spread: 90, origin: { y: 0.9 } });
+
+        }, 900);
+    } else {
+        document.getElementById("error-message").classList.remove("hidden");
+    }
+};
+
+/* ---------- Love Letter Button ---------- */
+document.getElementById("message-button").onclick = () => {
+    document.getElementById("love-letter").classList.remove("hidden");
+    document.getElementById("message-button").style.display = "none";
+    document.getElementById("love-letter").scrollIntoView({ behavior: "smooth" });
+};
+</script>
